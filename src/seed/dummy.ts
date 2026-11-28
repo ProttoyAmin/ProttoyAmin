@@ -75,6 +75,7 @@ export const DUMMY_SETTINGS: SiteSettings = {
     fontFamily: "manrope",
     fontScale: "comfortable",
     bubbleStyle: "pill",
+    glassIntensity: "balanced",
   },
   features: {
     contactEnabled: true,

@@ -58,6 +58,7 @@ describe("appearance settings", () => {
       fontFamily: "space-grotesk",
       fontScale: "spacious",
       bubbleStyle: "rounded",
+      glassIntensity: "luminous",
     },
     features: {},
     seo: {},
@@ -68,6 +69,7 @@ describe("appearance settings", () => {
     expect(parsed.theme.fontFamily).toBe("space-grotesk");
     expect(parsed.theme.fontScale).toBe("spacious");
     expect(parsed.theme.bubbleStyle).toBe("rounded");
+    expect(parsed.theme.glassIntensity).toBe("luminous");
     expect(parsed.hero.primaryBadge.label).toBe("Currently");
     expect(parsed.hero.secondaryBadge.enabled).toBe(true);
   });
@@ -83,6 +85,12 @@ describe("appearance settings", () => {
       settingsInputSchema.safeParse({
         ...input,
         theme: { ...input.theme, bubbleStyle: "oval" },
+      }).success,
+    ).toBe(false);
+    expect(
+      settingsInputSchema.safeParse({
+        ...input,
+        theme: { ...input.theme, glassIntensity: "opaque" },
       }).success,
     ).toBe(false);
   });

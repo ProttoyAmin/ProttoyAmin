@@ -181,6 +181,7 @@ export const settingsInputSchema = z.object({
       .default("manrope"),
     fontScale: z.enum(["compact", "comfortable", "spacious"]).default("comfortable"),
     bubbleStyle: z.enum(["rounded", "pill", "soft-square"]).default("pill"),
+    glassIntensity: z.enum(["soft", "balanced", "luminous"]).default("balanced"),
   }),
   features: z.object({
     contactEnabled: booleanish.default(true),

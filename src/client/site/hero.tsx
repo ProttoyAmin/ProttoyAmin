@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element -- user-managed media is served as-is, including SVG. */
 "use client";
 
+import { LiquidGlass } from "react-glassy";
 import { motion, useReducedMotion } from "motion/react";
 import * as React from "react";
 
@@ -174,16 +175,30 @@ export function Hero({
           className="relative mx-auto w-full max-w-[27rem] lg:max-w-none"
         >
           <div className="absolute -inset-4 -z-10 rounded-[2.5rem] bg-accent/10 blur-2xl" />
-          <div className="relative overflow-hidden rounded-[2rem] border border-line bg-surface shadow-[0_32px_100px_-48px_rgba(0,0,0,.72)]">
-            <img
-              src={portraitUrl}
-              alt={portraitAlt}
-              width={840}
-              height={960}
-              className="aspect-[.88] w-full object-cover"
-            />
-            <div className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-background/25 to-transparent" />
-          </div>
+          <LiquidGlass
+            preset="frost"
+            config={{
+              blur: "18px",
+              tint: "rgba(255,255,255,.12)",
+              shine:
+                "inset 0 1px 1px rgba(255,255,255,.55), inset 0 -1px 1px rgba(255,255,255,.12)",
+              frost: "medium",
+              specular: true,
+              borderRadius: "32px",
+            }}
+            className="site-avatar-glass"
+          >
+            <div className="site-avatar-crop">
+              <img
+                src={portraitUrl}
+                alt={portraitAlt}
+                width={840}
+                height={960}
+                className="h-full w-full object-cover"
+              />
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-background/25 to-transparent" />
+            </div>
+          </LiquidGlass>
           {primaryBadge.enabled ? (
             <motion.div
               animate={reduce ? undefined : { y: [0, -5, 0] }}

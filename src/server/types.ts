@@ -48,6 +48,7 @@ export interface SiteSettings {
     fontFamily?: "inter" | "manrope" | "dm-sans" | "space-grotesk";
     fontScale?: "compact" | "comfortable" | "spacious";
     bubbleStyle?: "rounded" | "pill" | "soft-square";
+    glassIntensity?: "soft" | "balanced" | "luminous";
   };
   features: {
     contactEnabled: boolean;

@@ -174,6 +174,7 @@ The owner controls the look from **Admin → Settings → Appearance**:
 | Font | `settings.theme.fontFamily` | Manrope, DM Sans, Space Grotesk or Inter. |
 | Reading size | `settings.theme.fontScale` | Compact, comfortable or spacious. |
 | Floating-card shape | `settings.theme.bubbleStyle` | Rounded, pill or soft square. |
+| Glass finish | `settings.theme.glassIntensity` | Soft, balanced or luminous; scoped to the public site. |
 
 The accent is stored as a hex value and applied as the CSS variable
 `--accent-base` in the root layout. `globals.css` derives the two shades
@@ -193,6 +194,12 @@ while the owner is editing, so changes are visible before they are saved.
 The Appearance → Hero page controls the two floating image cards, their
 labels/content and whether either is shown; all settings subsections save
 independently.
+
+The public-only glass system is scoped to `SiteShell`: `react-glassy` powers
+the portrait and section dock, while scoped design tokens apply frosted
+surfaces to buttons, cards, tabs and form controls without changing the admin.
+The black animated entry state lives in `src/client/site/site-shell.tsx`; the
+streamed fallback skeleton is `src/app/(site)/loading.tsx`.
 
 ---
 
