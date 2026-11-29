@@ -138,6 +138,324 @@
   border-color: var(--line);
 }
 
+/* Public glass system. All rules are scoped to SiteShell; admin stays opaque. */
+.site-glass-shell {
+  --glass-blur: 18px;
+  --glass-fill-opacity: 46%;
+  --glass-edge-opacity: 55%;
+  --glass-shine-opacity: 45%;
+  position: relative;
+  isolation: isolate;
+  min-height: 100dvh;
+  overflow: clip;
+  background:
+    radial-gradient(
+      ellipse at 13% 5%,
+      color-mix(in oklab, var(--accent) 15%, transparent),
+      transparent 34rem
+    ),
+    radial-gradient(ellipse at 88% 21%, rgba(35, 162, 180, 0.09), transparent 33rem),
+    var(--background);
+}
+
+.site-glass-shell[data-glass="soft"] {
+  --glass-blur: 11px;
+  --glass-fill-opacity: 32%;
+  --glass-edge-opacity: 35%;
+  --glass-shine-opacity: 28%;
+}
+
+.site-glass-shell[data-glass="balanced"] {
+  --glass-blur: 18px;
+  --glass-fill-opacity: 46%;
+  --glass-edge-opacity: 55%;
+  --glass-shine-opacity: 48%;
+}
+
+.site-glass-shell[data-glass="luminous"] {
+  --glass-blur: 25px;
+  --glass-fill-opacity: 60%;
+  --glass-edge-opacity: 76%;
+  --glass-shine-opacity: 68%;
+}
+
+.site-glass-shell::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.055), transparent 52%),
+    repeating-linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.008) 0 1px,
+      transparent 1px 4px
+    );
+  content: "";
+  pointer-events: none;
+}
+
+.dark .site-glass-shell {
+  --glass-tint: rgba(255, 255, 255, 0.12);
+  --glass-shadow: rgba(0, 0, 0, 0.24);
+}
+
+html:not(.dark) .site-glass-shell {
+  --glass-tint: rgba(255, 255, 255, 0.58);
+  --glass-shadow: rgba(33, 40, 64, 0.1);
+}
+
+.site-glass-shell [class*="bg-surface"],
+.site-glass-shell [class*="bg-background/"] {
+  border-color: color-mix(
+    in oklab,
+    var(--foreground) var(--glass-edge-opacity),
+    transparent
+  ) !important;
+  background-color: color-mix(
+    in oklab,
+    var(--surface) var(--glass-fill-opacity),
+    transparent
+  ) !important;
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, white var(--glass-shine-opacity), transparent),
+    0 14px 42px -26px var(--glass-shadow);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(150%);
+  backdrop-filter: blur(var(--glass-blur)) saturate(150%);
+}
+
+.site-glass-shell [class*="border-line"] {
+  border-color: color-mix(
+    in oklab,
+    var(--foreground) var(--glass-edge-opacity),
+    transparent
+  ) !important;
+}
+
+.site-glass-shell button,
+.site-glass-shell a[class*="rounded"] {
+  -webkit-backdrop-filter: blur(calc(var(--glass-blur) * 0.72)) saturate(150%);
+  backdrop-filter: blur(calc(var(--glass-blur) * 0.72)) saturate(150%);
+  transition:
+    transform 220ms ease,
+    border-color 220ms ease,
+    background-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.site-glass-shell button[class*="bg-accent"],
+.site-glass-shell a[class*="bg-accent"] {
+  border: 1px solid color-mix(in srgb, white var(--glass-edge-opacity), transparent);
+  background-image: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--accent) 78%, white 22%),
+    color-mix(in srgb, var(--accent) 72%, transparent)
+  );
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, white var(--glass-shine-opacity), transparent),
+    0 12px 32px -14px color-mix(in srgb, var(--accent) 64%, transparent);
+}
+
+.site-glass-shell button[class*="bg-accent"]:hover,
+.site-glass-shell a[class*="bg-accent"]:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.72),
+    0 16px 40px -12px color-mix(in srgb, var(--accent) 72%, transparent);
+  transform: translateY(-1px);
+}
+
+.site-glass-shell input,
+.site-glass-shell textarea,
+.site-glass-shell select {
+  border-color: color-mix(
+    in oklab,
+    var(--foreground) var(--glass-edge-opacity),
+    transparent
+  );
+  background-color: color-mix(
+    in oklab,
+    var(--surface) var(--glass-fill-opacity),
+    transparent
+  );
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  backdrop-filter: blur(var(--glass-blur));
+}
+
+/* react-glassy surfaces used on the portrait and in-page navigation dock. */
+.site-glass-shell .site-avatar-glass,
+.site-glass-shell .site-nav-glass {
+  --blur: var(--glass-blur) !important;
+  --tint: color-mix(
+    in srgb,
+    var(--glass-tint) var(--glass-fill-opacity),
+    transparent
+  ) !important;
+  --shine: inset 0 1px 1px
+    color-mix(in srgb, white var(--glass-shine-opacity), transparent) !important;
+}
+
+.site-avatar-glass {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 0.88;
+  overflow: hidden !important;
+  border-radius: 2rem !important;
+  box-shadow: 0 32px 100px -48px rgba(0, 0, 0, 0.72);
+}
+
+.site-avatar-glass > [class*="content"] {
+  position: absolute !important;
+  inset: 0;
+  display: block !important;
+  flex: none !important;
+  gap: 0 !important;
+  padding: 0;
+}
+
+.site-avatar-crop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+
+.site-nav-glass {
+  display: block !important;
+  width: fit-content !important;
+  height: auto !important;
+  max-width: 100%;
+  overflow: visible !important;
+  border-radius: 999px !important;
+  box-shadow: 0 14px 44px -24px var(--glass-shadow);
+}
+
+.site-nav-glass > [class*="content"] {
+  display: block !important;
+  flex: none !important;
+  gap: 0 !important;
+  overflow: visible;
+}
+
+.site-entry-screen {
+  position: fixed;
+  z-index: 9999;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  background: #050507;
+  color: #f7f7fb;
+  pointer-events: all;
+}
+
+.site-entry-mark {
+  position: relative;
+  display: grid;
+  width: 5.5rem;
+  height: 5.5rem;
+  place-items: center;
+  color: #fff;
+  filter: drop-shadow(0 0 26px color-mix(in srgb, var(--accent) 75%, transparent));
+}
+
+.site-entry-icon {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: 3.5rem;
+  height: 3.5rem;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 1.25rem;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.15),
+    rgba(255, 255, 255, 0.035)
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    0 0 44px color-mix(in srgb, var(--accent) 25%, transparent);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
+.site-entry-orbit {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 50%;
+  animation: entry-orbit 2.6s ease-in-out infinite;
+}
+
+.site-entry-orbit-one {
+  transform: scale(0.8) rotate(0deg);
+  border-top-color: color-mix(in srgb, var(--accent) 85%, white);
+}
+
+.site-entry-orbit-two {
+  transform: scale(1.08) rotate(65deg);
+  border-bottom-color: rgba(255, 255, 255, 0.52);
+  animation-delay: -1.3s;
+}
+
+.site-reveal-content {
+  opacity: 0;
+  transform: translateY(8px) scale(0.995);
+  transition:
+    opacity 550ms ease,
+    transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.site-reveal-content.site-reveal-ready {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.site-skeleton-block {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--foreground) 10%, transparent);
+  background: color-mix(in oklab, var(--surface) 62%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
+.site-skeleton-block::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    transparent 15%,
+    rgba(255, 255, 255, 0.11) 48%,
+    transparent 82%
+  );
+  content: "";
+  transform: translateX(-100%);
+  animation: skeleton-shimmer 1.6s ease-in-out infinite;
+}
+
+@keyframes entry-orbit {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.86) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08) rotate(180deg);
+  }
+}
+
+@keyframes skeleton-shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+
 @keyframes marquee {
   from {
     transform: translateX(0);
@@ -191,4 +509,16 @@
 
 .admin-navigation-shake main {
   animation: navigation-shake 420ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-entry-orbit,
+  .site-skeleton-block::after {
+    animation: none;
+  }
+  .site-reveal-content,
+  .site-reveal-content.site-reveal-ready {
+    transform: none;
+    transition-duration: 0.01ms;
+  }
 }

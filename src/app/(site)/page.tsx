@@ -7,6 +7,7 @@ import { ExperienceTimeline } from "@/client/site/experience";
 import { SiteFooter } from "@/client/site/footer";
 import { Hero } from "@/client/site/hero";
 import { SectionNav } from "@/client/site/section-nav";
+import { SiteShell } from "@/client/site/site-shell";
 import { Projects } from "@/client/site/projects";
 import { Skills } from "@/client/site/skills";
 import { getRuntimeStatus } from "@/server/db/registry";
@@ -98,7 +99,7 @@ export default async function HomePage() {
   };
 
   return (
-    <>
+    <SiteShell glassIntensity={settings.theme.glassIntensity ?? "balanced"}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -166,6 +167,6 @@ export default async function HomePage() {
             : "Demo content — sign in to the admin panel to publish your own"}
         </div>
       ) : null}
-    </>
+    </SiteShell>
   );
 }

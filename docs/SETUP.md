@@ -99,8 +99,8 @@ require saving unrelated site settings:
 - **Settings → Appearance → Theme** (`/admin/settings/appearance/theme`):
   choose Violet, Maroon, Emerald or a custom hex accent; set the default
   light/dark mode; preview Manrope, DM Sans, Space Grotesk or Inter; adjust
-  reading scale; and choose the floating hero-card shape (rounded, pill or
-  soft square).
+  reading scale; choose the floating hero-card shape (rounded, pill or
+  soft square); and tune the public glass finish (Soft, Balanced or Luminous).
 - **Settings → Appearance → Hero** (`/admin/settings/appearance/hero`):
   edit the hero text and calls to action, upload/pick the portrait, and
   configure or hide each floating information card.
@@ -115,9 +115,14 @@ shake as feedback. Browser refresh/close also gets the standard unsaved-work
 warning.
 
 The chosen accent is stored in `settings.theme.accent` and applied as a CSS
-variable, so both light and dark palettes derive from it. Typography and
-shape choices are persisted under `settings.theme`; the two hero cards are
-saved under `settings.hero.primaryBadge` and `settings.hero.secondaryBadge`.
+variable, so both light and dark palettes derive from it. Typography, shape
+and glass intensity choices are persisted under `settings.theme`. The public
+site uses `react-glassy` for the portrait and floating navigation dock; scoped
+glass tokens frost public cards, tabs, buttons and form controls without
+changing the admin. The initial page load shows a black animated mark, then
+reveals the site; streamed loading uses a shimmering skeleton fallback. The
+two hero cards are saved under `settings.hero.primaryBadge` and
+`settings.hero.secondaryBadge`.
 
 ---
 

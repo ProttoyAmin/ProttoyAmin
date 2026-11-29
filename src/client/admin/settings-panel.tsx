@@ -54,6 +54,7 @@ function makeForm(settings: SiteSettings): SettingsForm {
       fontFamily: settings.theme.fontFamily ?? "manrope",
       fontScale: settings.theme.fontScale ?? "comfortable",
       bubbleStyle: settings.theme.bubbleStyle ?? "pill",
+      glassIntensity: settings.theme.glassIntensity ?? "balanced",
     },
     features: { ...settings.features },
     seo: { ...settings.seo, keywords: settings.seo.keywords.join(", ") },
@@ -594,6 +595,58 @@ export function SettingsPanel({
                       className={cn("h-8 w-12 border border-current bg-surface-2", shape)}
                     />
                     {label}
+                  </button>
+                ))}
+              </div>
+            </Field>
+            <Field
+              label="Glass finish"
+              hint="Controls the blur, translucency and edge highlights across the public portfolio."
+            >
+              <div className="grid gap-2 sm:grid-cols-3">
+                {(
+                  [
+                    ["soft", "Soft", "Light frost, more see-through"],
+                    ["balanced", "Balanced", "Clear frosted-glass depth"],
+                    ["luminous", "Luminous", "Bolder blur and brighter edges"],
+                  ] as const
+                ).map(([value, label, detail]) => (
+                  <button
+                    key={value}
+                    type="button"
+                    aria-pressed={form.theme.glassIntensity === value}
+                    onClick={() => setTheme("glassIntensity", value)}
+                    className={cn(
+                      "overflow-hidden rounded-2xl border text-left transition",
+                      form.theme.glassIntensity === value
+                        ? "border-accent ring-1 ring-accent/30"
+                        : "border-line hover:border-accent/40",
+                    )}
+                  >
+                    <span className="relative block h-14 overflow-hidden bg-[radial-gradient(circle_at_20%_30%,#6d4aff_0,transparent_45%),radial-gradient(circle_at_80%_80%,#14b8a6_0,transparent_50%),#11111a]">
+                      <span
+                        className="absolute inset-2 rounded-xl border border-white/40"
+                        style={{
+                          background:
+                            value === "soft"
+                              ? "rgba(255,255,255,.10)"
+                              : value === "balanced"
+                                ? "rgba(255,255,255,.19)"
+                                : "rgba(255,255,255,.29)",
+                          backdropFilter: `blur(${value === "soft" ? 4 : value === "balanced" ? 9 : 15}px)`,
+                          boxShadow:
+                            value === "luminous"
+                              ? "inset 0 1px 1px rgba(255,255,255,.65)"
+                              : "inset 0 1px 1px rgba(255,255,255,.35)",
+                        }}
+                      />
+                    </span>
+                    <span className="block px-3 py-2.5">
+                      <span className="block text-sm font-medium">{label}</span>
+                      <span className="mt-0.5 block text-[11px] text-muted">
+                        {detail}
+                      </span>
+                    </span>
                   </button>
                 ))}
               </div>

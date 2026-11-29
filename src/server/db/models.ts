@@ -107,6 +107,11 @@ const settingsSchema = new Schema(
         enum: ["rounded", "pill", "soft-square"],
         default: "pill",
       },
+      glassIntensity: {
+        type: String,
+        enum: ["soft", "balanced", "luminous"],
+        default: "balanced",
+      },
     },
     features: {
       contactEnabled: { type: Boolean, default: true },
