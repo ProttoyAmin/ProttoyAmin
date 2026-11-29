@@ -78,7 +78,7 @@ export const skillInputSchema = z.object({
   id: objectIdSchema.optional(),
   name: nonEmptyString("Name", 60),
   category: nonEmptyString("Category", 60),
-  icon: z.string().trim().max(20).optional(),
+  icon: z.string().trim().optional(),
   proficiency: z.coerce.number().int().min(1).max(5).optional(),
   published: booleanish.default(true),
   order: z.number().int().min(0).max(9999).default(0),
