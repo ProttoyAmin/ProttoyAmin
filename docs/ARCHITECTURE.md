@@ -195,11 +195,12 @@ The Appearance → Hero page controls the two floating image cards, their
 labels/content and whether either is shown; all settings subsections save
 independently.
 
-The public-only glass system is scoped to `SiteShell`: `react-glassy` powers
-the portrait and section dock, while scoped design tokens apply frosted
-surfaces to buttons, cards, tabs and form controls without changing the admin.
-The black animated entry state lives in `src/client/site/site-shell.tsx`; the
-streamed fallback skeleton is `src/app/(site)/loading.tsx`.
+The public-only glass system is scoped to `SiteShell` and built from locally
+maintained Glassy UI-inspired components under `components/ui/glassyui`.
+Gooey section tabs share a moving glass indicator, while project cards reveal
+on scroll. The public styles do not change the admin. The black animated entry
+state lives in `src/client/site/site-shell.tsx`; the streamed fallback skeleton
+is `src/app/(site)/loading.tsx`.
 
 ---
 

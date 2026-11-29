@@ -19,11 +19,14 @@ function ProjectCard({ project }: { project: Project }) {
   return (
     <motion.article
       layout={!reduce}
-      initial={reduce ? { opacity: 0 } : { opacity: 0, y: 24, scale: 0.98 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
+      initial={
+        reduce ? { opacity: 0 } : { opacity: 0, y: 34, scale: 0.975, filter: "blur(5px)" }
+      }
+      whileInView={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
       exit={reduce ? { opacity: 0 } : { opacity: 0, y: -12, scale: 0.98 }}
-      transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-      className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-surface/60 transition-all duration-300 hover:-translate-y-1 hover:border-accent/40 hover:shadow-[0_24px_60px_-30px_rgba(0,0,0,0.55)]"
+      viewport={{ once: true, amount: 0.16, margin: "0px 0px -35px 0px" }}
+      transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+      className="glassy-surface glassy-project-card group flex flex-col overflow-hidden rounded-[1.4rem] transition-all duration-500 hover:-translate-y-1.5"
     >
       {project.coverImage?.url ? (
         <div className="relative aspect-[16/10] overflow-hidden">

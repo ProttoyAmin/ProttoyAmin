@@ -1,12 +1,12 @@
 "use client";
 
 import * as React from "react";
-import { LiquidGlass } from "react-glassy";
+import { GlassSurface } from "../../../components/ui/glassyui/glass-surface";
+import { GooeyTabs } from "../../../components/ui/glassyui/gooey-tabs";
 import { useTheme } from "@/client/providers/theme-provider";
 import { Button } from "@/components/ui/button";
 import { Moon, Sun } from "@/components/ui/icons";
 import { SITE_SECTIONS } from "@/lib/constants";
-import { cn } from "@/lib/cn";
 
 /** A compact in-page dock placed after the hero, rather than a top banner. */
 export function SectionNav() {
@@ -33,51 +33,24 @@ export function SectionNav() {
 
   return (
     <div className="site-nav-dock sticky top-3 z-40 mx-auto -mt-2 mb-4 w-fit max-w-[calc(100%-2rem)]">
-      <LiquidGlass
-        preset="frost"
-        config={{
-          blur: "20px",
-          tint: "rgba(22,22,32,.42)",
-          shine:
-            "inset 0 1px 1px rgba(255,255,255,.58), inset 0 -1px 1px rgba(255,255,255,.12)",
-          frost: "medium",
-          specular: true,
-          borderRadius: "999px",
-        }}
-        className="site-nav-glass"
-      >
+      <GlassSurface strength="standard" className="site-nav-glass">
         <div className="flex items-center gap-1.5 p-1.5">
           <a
             href="#home"
             aria-label="Prottoy Amin home"
-            className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-accent text-xs font-bold text-white"
+            className="site-nav-brand grid h-9 w-9 shrink-0 place-items-center rounded-full text-xs font-bold text-white"
           >
             PA
           </a>
-          <nav
-            aria-label="Portfolio sections"
-            className="flex min-w-0 items-center gap-0.5 overflow-x-auto px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-          >
-            {SITE_SECTIONS.slice(1).map((section) => (
-              <a
-                key={section.id}
-                href={`#${section.id}`}
-                aria-current={active === section.id ? "location" : undefined}
-                className={cn(
-                  "whitespace-nowrap rounded-full px-3 py-2 text-xs font-medium transition-colors sm:px-3.5 sm:text-sm",
-                  active === section.id
-                    ? "bg-surface-2 text-foreground"
-                    : "text-muted hover:text-foreground",
-                )}
-              >
-                {section.label}
-              </a>
-            ))}
-          </nav>
-          <a
-            href="/admin"
-            className="hidden shrink-0 rounded-full px-3 py-2 text-xs font-medium text-muted transition hover:bg-surface-2 hover:text-foreground sm:inline-flex"
-          >
+          <GooeyTabs
+            active={active}
+            items={SITE_SECTIONS.slice(1).map((section) => ({
+              id: section.id,
+              label: section.label,
+              href: `#${section.id}`,
+            }))}
+          />
+          <a href="/admin" className="site-nav-admin hidden shrink-0 sm:inline-flex">
             Admin
           </a>
           <Button
@@ -94,7 +67,7 @@ export function SectionNav() {
             )}
           </Button>
         </div>
-      </LiquidGlass>
+      </GlassSurface>
     </div>
   );
 }

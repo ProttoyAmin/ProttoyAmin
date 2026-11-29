@@ -117,11 +117,12 @@ warning.
 The chosen accent is stored in `settings.theme.accent` and applied as a CSS
 variable, so both light and dark palettes derive from it. Typography, shape
 and glass intensity choices are persisted under `settings.theme`. The public
-site uses `react-glassy` for the portrait and floating navigation dock; scoped
-glass tokens frost public cards, tabs, buttons and form controls without
-changing the admin. The initial page load shows a black animated mark, then
-reveals the site; streamed loading uses a shimmering skeleton fallback. The
-two hero cards are saved under `settings.hero.primaryBadge` and
+site uses locally maintained Glassy UI-inspired surfaces and gooey section
+tabs in `components/ui/glassyui`; these styles are scoped to the public shell
+and leave the admin untouched. Project cards reveal as they enter the
+viewport. The initial page load shows a black animated mark, then reveals the
+site; streamed loading uses a shimmering skeleton fallback. The two hero cards
+are saved under `settings.hero.primaryBadge` and
 `settings.hero.secondaryBadge`.
 
 ---

@@ -6,7 +6,6 @@ import "@fontsource-variable/jetbrains-mono";
 import "@fontsource-variable/manrope";
 import "@fontsource-variable/dm-sans";
 import "@fontsource-variable/space-grotesk";
-import "react-glassy/styles.css";
 import "./globals.css";
 
 import { AppProviders } from "@/client/providers/app-providers";

@@ -1,7 +1,6 @@
 "use client";
 
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { SVGFilters } from "react-glassy";
 import * as React from "react";
 
 import { Sparkles } from "@/components/ui/icons";
@@ -59,9 +58,6 @@ export function SiteShell({
 
   return (
     <div className="site-glass-shell" data-glass={glassIntensity}>
-      <SVGFilters>
-        <SVGFilters.DefaultFilters />
-      </SVGFilters>
       <div className={`site-reveal-content${ready ? " site-reveal-ready" : ""}`}>
         {children}
       </div>

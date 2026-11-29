@@ -204,138 +204,176 @@ html:not(.dark) .site-glass-shell {
   --glass-shadow: rgba(33, 40, 64, 0.1);
 }
 
-.site-glass-shell [class*="bg-surface"],
-.site-glass-shell [class*="bg-background/"] {
-  border-color: color-mix(
-    in oklab,
-    var(--foreground) var(--glass-edge-opacity),
-    transparent
-  ) !important;
-  background-color: color-mix(
-    in oklab,
-    var(--surface) var(--glass-fill-opacity),
-    transparent
-  ) !important;
+/* Local Glassy UI-inspired components: soft rim, layered tint, no bright card outlines. */
+.site-glass-shell .glassy-surface {
+  --local-glass-opacity: var(--glass-fill-opacity);
+  position: relative;
+  isolation: isolate;
+  background:
+    linear-gradient(145deg, color-mix(in srgb, white 7%, transparent), transparent 52%),
+    color-mix(in oklab, var(--surface) var(--local-glass-opacity), transparent);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(155%);
+  backdrop-filter: blur(var(--glass-blur)) saturate(155%);
   box-shadow:
     inset 0 1px 0 color-mix(in srgb, white var(--glass-shine-opacity), transparent),
-    0 14px 42px -26px var(--glass-shadow);
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(150%);
-  backdrop-filter: blur(var(--glass-blur)) saturate(150%);
+    0 18px 52px -30px var(--glass-shadow, rgba(0, 0, 0, 0.35));
 }
 
-.site-glass-shell [class*="border-line"] {
-  border-color: color-mix(
-    in oklab,
-    var(--foreground) var(--glass-edge-opacity),
-    transparent
-  ) !important;
+.site-glass-shell .glassy-surface[data-glass-surface="subtle"] {
+  --local-glass-opacity: calc(var(--glass-fill-opacity) * 0.72);
+}
+
+.site-glass-shell .glassy-surface[data-glass-surface="prominent"] {
+  --local-glass-opacity: var(--glass-fill-opacity);
 }
 
 .site-glass-shell button,
 .site-glass-shell a[class*="rounded"] {
-  -webkit-backdrop-filter: blur(calc(var(--glass-blur) * 0.72)) saturate(150%);
-  backdrop-filter: blur(calc(var(--glass-blur) * 0.72)) saturate(150%);
   transition:
-    transform 220ms ease,
-    border-color 220ms ease,
-    background-color 220ms ease,
-    box-shadow 220ms ease;
+    transform 280ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 260ms ease,
+    background-color 260ms ease,
+    color 220ms ease;
 }
-
-.site-glass-shell button[class*="bg-accent"],
-.site-glass-shell a[class*="bg-accent"] {
-  border: 1px solid color-mix(in srgb, white var(--glass-edge-opacity), transparent);
-  background-image: linear-gradient(
-    145deg,
-    color-mix(in srgb, var(--accent) 78%, white 22%),
-    color-mix(in srgb, var(--accent) 72%, transparent)
-  );
-  box-shadow:
-    inset 0 1px 0 color-mix(in srgb, white var(--glass-shine-opacity), transparent),
-    0 12px 32px -14px color-mix(in srgb, var(--accent) 64%, transparent);
-}
-
-.site-glass-shell button[class*="bg-accent"]:hover,
-.site-glass-shell a[class*="bg-accent"]:hover {
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.72),
-    0 16px 40px -12px color-mix(in srgb, var(--accent) 72%, transparent);
+.site-glass-shell button:hover,
+.site-glass-shell a[class*="rounded"]:hover {
   transform: translateY(-1px);
 }
-
-.site-glass-shell input,
-.site-glass-shell textarea,
-.site-glass-shell select {
-  border-color: color-mix(
-    in oklab,
-    var(--foreground) var(--glass-edge-opacity),
-    transparent
-  );
-  background-color: color-mix(
-    in oklab,
-    var(--surface) var(--glass-fill-opacity),
-    transparent
-  );
-  -webkit-backdrop-filter: blur(var(--glass-blur));
-  backdrop-filter: blur(var(--glass-blur));
+.site-glass-shell button:active,
+.site-glass-shell a[class*="rounded"]:active {
+  transform: translateY(0) scale(0.975);
 }
 
-/* react-glassy surfaces used on the portrait and in-page navigation dock. */
-.site-glass-shell .site-avatar-glass,
-.site-glass-shell .site-nav-glass {
-  --blur: var(--glass-blur) !important;
-  --tint: color-mix(
-    in srgb,
-    var(--glass-tint) var(--glass-fill-opacity),
-    transparent
-  ) !important;
-  --shine: inset 0 1px 1px
-    color-mix(in srgb, white var(--glass-shine-opacity), transparent) !important;
-}
-
-.site-avatar-glass {
-  display: block !important;
-  width: 100% !important;
-  height: auto !important;
+.site-glass-shell .site-avatar-glass {
+  display: block;
+  width: 100%;
   aspect-ratio: 0.88;
-  overflow: hidden !important;
-  border-radius: 2rem !important;
-  box-shadow: 0 32px 100px -48px rgba(0, 0, 0, 0.72);
-}
-
-.site-avatar-glass > [class*="content"] {
-  position: absolute !important;
-  inset: 0;
-  display: block !important;
-  flex: none !important;
-  gap: 0 !important;
-  padding: 0;
+  overflow: hidden;
+  border-radius: 2rem;
+  box-shadow:
+    0 34px 100px -50px rgba(0, 0, 0, 0.72),
+    0 0 70px -45px color-mix(in srgb, var(--accent) 70%, transparent);
 }
 
 .site-avatar-crop {
   position: absolute;
   inset: 0;
   overflow: hidden;
-  width: 100%;
-  height: 100%;
   border-radius: inherit;
+}
+.site-avatar-crop img {
+  transition: transform 900ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.site-avatar-glass:hover .site-avatar-crop img {
+  transform: scale(1.025);
 }
 
 .site-nav-glass {
-  display: block !important;
-  width: fit-content !important;
-  height: auto !important;
+  width: fit-content;
   max-width: 100%;
-  overflow: visible !important;
-  border-radius: 999px !important;
-  box-shadow: 0 14px 44px -24px var(--glass-shadow);
+  overflow: visible;
+  border-radius: 999px;
+  box-shadow: 0 18px 50px -30px var(--glass-shadow, rgba(0, 0, 0, 0.38));
+}
+.site-nav-brand {
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--accent) 72%, white),
+    var(--accent)
+  );
+  box-shadow: 0 5px 18px -8px var(--accent);
+}
+.site-nav-admin {
+  border-radius: 999px;
+  padding: 0.5rem 0.75rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 550;
+  transition:
+    color 180ms ease,
+    background 180ms ease;
+}
+.site-nav-admin:hover {
+  color: var(--foreground);
+  background: color-mix(in srgb, var(--foreground) 7%, transparent);
 }
 
-.site-nav-glass > [class*="content"] {
-  display: block !important;
-  flex: none !important;
-  gap: 0 !important;
-  overflow: visible;
+.glassy-tabs {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.15rem;
+  overflow-x: auto;
+  padding: 0.15rem;
+  scrollbar-width: none;
+}
+.glassy-tabs::-webkit-scrollbar {
+  display: none;
+}
+.glassy-tabs-indicator {
+  position: absolute;
+  z-index: 0;
+  top: 0.12rem;
+  bottom: 0.12rem;
+  left: 0.15rem;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--accent) 19%, var(--surface));
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, white 12%, transparent),
+    0 5px 18px -12px var(--accent);
+  transition:
+    width 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 150ms ease;
+  pointer-events: none;
+}
+.glassy-tab {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 auto;
+  border-radius: 999px;
+  padding: 0.55rem 0.8rem;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 550;
+  white-space: nowrap;
+  transition:
+    color 220ms ease,
+    transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.glassy-tab:hover {
+  color: var(--foreground);
+  transform: translateY(-1px);
+}
+.glassy-tab.is-active {
+  color: var(--foreground);
+}
+
+.glassy-project-card {
+  background-image: linear-gradient(
+    155deg,
+    color-mix(in srgb, var(--foreground) 3%, transparent),
+    transparent 44%
+  );
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, white 7%, transparent),
+    0 24px 65px -42px rgba(0, 0, 0, 0.7);
+}
+.glassy-project-card:hover {
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, white 12%, transparent),
+    0 30px 75px -38px color-mix(in srgb, var(--accent) 24%, rgba(0, 0, 0, 0.8));
+}
+.glassy-project-card [class*="border-line"] {
+  border-color: color-mix(in srgb, var(--foreground) 8%, transparent);
+}
+
+@media (max-width: 640px) {
+  .glassy-tab {
+    padding-inline: 0.62rem;
+    font-size: 0.72rem;
+  }
 }
 
 .site-entry-screen {

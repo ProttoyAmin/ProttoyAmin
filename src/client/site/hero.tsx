@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element -- user-managed media is served as-is, including SVG. */
 "use client";
 
-import { LiquidGlass } from "react-glassy";
+import { GlassSurface } from "../../../components/ui/glassyui/glass-surface";
 import { motion, useReducedMotion } from "motion/react";
 import * as React from "react";
 
@@ -175,19 +175,7 @@ export function Hero({
           className="relative mx-auto w-full max-w-[27rem] lg:max-w-none"
         >
           <div className="absolute -inset-4 -z-10 rounded-[2.5rem] bg-accent/10 blur-2xl" />
-          <LiquidGlass
-            preset="frost"
-            config={{
-              blur: "18px",
-              tint: "rgba(255,255,255,.12)",
-              shine:
-                "inset 0 1px 1px rgba(255,255,255,.55), inset 0 -1px 1px rgba(255,255,255,.12)",
-              frost: "medium",
-              specular: true,
-              borderRadius: "32px",
-            }}
-            className="site-avatar-glass"
-          >
+          <GlassSurface strength="prominent" className="site-avatar-glass">
             <div className="site-avatar-crop">
               <img
                 src={portraitUrl}
@@ -198,7 +186,7 @@ export function Hero({
               />
               <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-background/25 to-transparent" />
             </div>
-          </LiquidGlass>
+          </GlassSurface>
           {primaryBadge.enabled ? (
             <motion.div
               animate={reduce ? undefined : { y: [0, -5, 0] }}
